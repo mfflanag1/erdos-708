@@ -9,7 +9,7 @@
                    |B|\le 2n,\qquad \prod_{a\in A}a\ \Big|\ \prod_{b\in B}b .
 \]
 
-The conclusion holds for every width and shift. It includes finite arithmetic checks in Section 4. It has not been independently refereed or formalized.
+The conclusion holds for every width and shift. It includes finite arithmetic checks in Section 4. It has not been independently refereed. The whole proof is machine-checked in Lean 4 with Mathlib, in the `lean/` directory of the repository. The Lean proof assumes the four Rosser–Schoenfeld estimates used in Section 4.1 and trusts four `native_decide` finite computations.
 
 **Idea.** Match some inputs to distinct primes that divide them. For each match \(a=pm\), reserve one multiple of \(m\) in the target. Maximality of the matching makes these reservations cover every unmatched prime. Only the matched primes can now incur a rounding cost. We assign each of those costs to a distinct source and use two multiples of its cofactor to bound it. Only the first match may lack a second multiple disjoint from the other assignments. The resulting loss is at most \(1/2\), which disappears by integrality.
 
