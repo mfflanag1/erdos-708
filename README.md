@@ -1,6 +1,6 @@
 # Erdős problem #708: a proposed proof that g(n) ≤ 2n
 
-**Status: proposed proof.** The proof has not been refereed by a human. One independent AI audit is included (see `audit/`). Sections 1–2 are machine-checked in Lean 4 with Mathlib (see `lean/`): the interval lemma (6) implies the theorem, with no `sorry`. The interval lemma itself (Sections 3–4) is not formalized and rests on the finite checks below.
+**Status: proposed proof.** The proof has not been refereed by a human. One independent AI audit is included (see `audit/`). The whole proof is machine-checked in Lean 4 with Mathlib, with no `sorry` (see `lean/`). The Lean proof assumes four published Rosser–Schoenfeld estimates (1962), and it trusts four `native_decide` finite checks.
 
 ## Statement
 
@@ -16,7 +16,7 @@ Let M ≥ 1 and K ≥ 0 be integers, and let A ⊆ {1, …, M} have n elements. 
 | `replay.txt` | Expected output of both scripts |
 | `audit/AUDIT.md` | An independent step-by-step audit, keyed to equation numbers |
 | `audit/scripts/` | The audit's own tests of (1), (2), (6) and the full construction, with outputs |
-| `lean/` | Lean 4 / Mathlib proof that (6) implies the theorem (§1–§2), sorry-free |
+| `lean/` | Lean 4 / Mathlib proof of the theorem from the Rosser–Schoenfeld estimates (§1–§4), sorry-free |
 
 ## Proof outline
 

@@ -10,3 +10,9 @@ import Erdos708.S2Expand
 import Erdos708.S2Transfer
 import Erdos708.Section2
 import Erdos708.Main
+import Erdos708.L6Basic
+import Erdos708.L6Small
+import Erdos708.L6Mid
+import Erdos708.L6Large
+import Erdos708.L6Tail
+import Erdos708.L6Main
