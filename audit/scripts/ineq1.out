@@ -1,0 +1,2 @@
+(1) holds in 1476 cases; min target/source ratio 1.6767578125 (34, 19)
+control: sum_I H < sum_[1,M] H in 0 cases (shows (1) is not trivial)

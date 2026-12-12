@@ -1,0 +1,21 @@
+Analytic constants passed
+Largest-index divisor expansion passed
+Worked example passed
+Exact LP cases 50 with fractional sites 41 with unmatched primes 4 with positive charges 1
+Matching controls passed
+CRT 0 bits 1128 source, certificate, sampled target (scale 60) 21900 711225/32 1695502781404084770909510267577273711235685474906490798095/47890485652059026823698344598447161988085597568237568
+CRT 1 bits 1127 source, certificate, sampled target (scale 60) 0 1467/8 182559/64
+CRT 2 bits 1126 source, certificate, sampled target (scale 60) 6887 275635/32 16968987/1024
+CRT 3 bits 1127 source, certificate, sampled target (scale 60) 8497 690505/64 16442273/1024
+CRT 4 bits 1127 source, certificate, sampled target (scale 60) 3572 337761/64 11776733/1024
+CRT 5 bits 1125 source, certificate, sampled target (scale 60) 7315 19085/2 31399813/2048
+CRT 6 bits 1127 source, certificate, sampled target (scale 60) 2126 57317/16 28150921/4096
+CRT 7 bits 1127 source, certificate, sampled target (scale 60) 6025 523493/64 119229541/8192
+Negative controls passed
+Short interval cuts 497055
+Intermediate lengths 1997500
+PASS
+Logarithm enclosures and small saving table passed
+Direct R with rational bounds: 497055 cuts. Smallest margin and (r,N) (Fraction(1, 4), 7, 7)
+Outward block check: 1997500 lengths in 332 certified intervals
+PASS

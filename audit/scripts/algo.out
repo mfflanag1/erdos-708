@@ -1,0 +1,1 @@
+cases 4801 all |B|<=2n; worst |B|/2n (1.0, ('random', 396, 2, 4))

@@ -1,0 +1,46 @@
+# Erdős problem #708: a proposed proof that g(n) ≤ 2n
+
+**Status: proposed proof.** The proof has not been refereed by a human and is not yet formally verified. One independent AI audit is included (see `audit/`). A Lean formalization of Sections 1–2 is in progress.
+
+## Statement
+
+Let M ≥ 1 and K ≥ 0 be integers, and let A ⊆ {1, …, M} have n elements. The claim is that some set B of distinct integers in {K+1, …, K+M} satisfies |B| ≤ 2n and ∏_{a∈A} a divides ∏_{b∈B} b. Divisibility counts every prime power with its multiplicity, and the shift K is unbounded. Taking M = max A answers Erdős's question whether g(n) ≤ 2n. See [erdosproblems.com/708](https://www.erdosproblems.com/708).
+
+## Contents
+
+| File | What it is |
+|---|---|
+| `proof.md`, `Erdos-708-exact.pdf` | The manuscript (revision 1, 12 December 2026) |
+| `verify.py` | Exact-arithmetic checks of the finite steps in Sections 3–4, plus diagnostics |
+| `independent.py` | A second, separately written check of the same finite inequalities |
+| `replay.txt` | Expected output of both scripts |
+| `audit/AUDIT.md` | An independent step-by-step audit, keyed to equation numbers |
+| `audit/scripts/` | The audit's own tests of (1), (2), (6) and the full construction, with outputs |
+
+## Proof outline
+
+1. **§1.** Match some inputs to distinct prime factors (a maximal matching), and reserve multiples of the cofactors. The remaining prime demands are solved by a covering LP. Rounding up its vertex solution costs at most Σ(1 − z_p) over the dual prices. This cost is paid by the gap between f(L) and a half-sample term H. The bound is 2n + 1/2, which integrality brings down to 2n.
+2. **§2.** The half-sample comparison (1) is reduced to an interval inequality (6) for the weight 2^{−Ω_{<r}(m)}. The reduction uses a telescoping expansion and a largest-index divisor expansion.
+3. **§§3–4.** (6) is proved by induction on the length. Lengths up to 2,500 and up to 2,000,000 are covered by finite checks, and larger lengths by explicit Rosser–Schoenfeld estimates.
+
+The method builds on the half-sample approach in [begcdn's asymptotic proof](https://github.com/begcdn/erdos-708/tree/bb2a4ae9851a5fb7dca7388cc872395f7dbbe42f).
+
+## Revision 1
+
+The audit found one slip, in §4.1. The bound for π(N/10) in (12) used the factor 1 + 1.5/v, but log(N/10) < v. Revision 1 uses 1 + 1.5/(v − 0.7) instead. The corrected inequality reads 0.39785 < 2/5, and both scripts now check it. No other step changed.
+
+## Reproduce
+
+Python 3.10 or later, standard library only:
+
+```sh
+python3 verify.py        # about 20 s, ends with PASS
+python3 independent.py   # about 5 s, ends with PASS
+shasum -a 256 -c SHA256SUMS
+```
+
+The audit scripts in `audit/scripts/` also need `scipy` (for `t_algo.py`).
+
+## Help wanted
+
+Corrections, counterexamples to any lemma, and referee-style reading are welcome. Please open an issue.

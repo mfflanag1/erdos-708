@@ -1,0 +1,6 @@
+(2) ok on 20000 lists; min slack 0
+(6) true infimum >= R_r(N) for all 49 (r,N), N<= 14 ; tightest [(Fraction(1, 2), 3, 3), (Fraction(5, 8), 5, 5), (Fraction(3, 4), 3, 5), (Fraction(3, 4), 3, 7), (Fraction(3, 4), 7, 7)]
+negative control (unsifted F_r(N)) fails at 36 cases, e.g. [(3, 3), (3, 4), (3, 5)]
+python3 -I t_gap_lemma6.py 14  438.39s user 0.98s system 99% cpu 7:19.87 total
+
+[exited with code 0]
