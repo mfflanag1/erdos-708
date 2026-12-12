@@ -1,6 +1,6 @@
 # Erdős problem #708: a proposed proof that g(n) ≤ 2n
 
-**Status: proposed proof.** The proof has not been refereed by a human and is not yet formally verified. One independent AI audit is included (see `audit/`). A Lean formalization of Sections 1–2 is in progress.
+**Status: proposed proof.** The proof has not been refereed by a human. One independent AI audit is included (see `audit/`). Sections 1–2 are machine-checked in Lean 4 with Mathlib (see `lean/`): the interval lemma (6) implies the theorem, with no `sorry`. The interval lemma itself (Sections 3–4) is not formalized and rests on the finite checks below.
 
 ## Statement
 
@@ -16,6 +16,7 @@ Let M ≥ 1 and K ≥ 0 be integers, and let A ⊆ {1, …, M} have n elements. 
 | `replay.txt` | Expected output of both scripts |
 | `audit/AUDIT.md` | An independent step-by-step audit, keyed to equation numbers |
 | `audit/scripts/` | The audit's own tests of (1), (2), (6) and the full construction, with outputs |
+| `lean/` | Lean 4 / Mathlib proof that (6) implies the theorem (§1–§2), sorry-free |
 
 ## Proof outline
 
@@ -38,6 +39,8 @@ python3 verify.py        # about 20 s, ends with PASS
 python3 independent.py   # about 5 s, ends with PASS
 shasum -a 256 -c SHA256SUMS
 ```
+
+For the Lean check, see `lean/README.md` (`lake exe cache get && lake build`).
 
 The audit scripts in `audit/scripts/` also need `scipy` (for `t_algo.py`).
 
