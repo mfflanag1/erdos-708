@@ -1,0 +1,7 @@
+A.2 at b0, N = 9 through 2,000,000. Checked 1,999,992 cases.
+Minimum 16/64 at [13, 19]. Direct floor sums agree at 17 samples.
+Control requiring a further 1/2 fails at [13, 19, 109].
+708 forests with loops 4096
+708 oriented interval graphs 24576
+708 sites with retained divisor lists 6688
+708 band gain cases with positive loss 45 of 48

@@ -1,5 +1,7 @@
 # Erdős problem #708: a proposed proof that g(n) ≤ 2n
 
+**New preprint · 13 December 2026** — [The sharp second-order asymptotic for the Erdős–Surányi interval product problem](sharp/Sharp708.pdf) proposes $g(n)=2n-\sqrt{6n}+o(\sqrt n)$ for unrestricted inputs. [Source, attribution and partial Lean checks](sharp/). Human review is pending. The earlier verification described below applies only to the $2n$ result.
+
 **Human refereeing is pending.** On 13 December 2026, [Erdős Problem a Day](https://erdosproblemaday.com/day/708-two-n-for-every-n-flanagan-lean-rebuilt) marked [revision 1 at `67c87ba`](https://github.com/mfflanag1/erdos-708/tree/67c87baa52d138f4d74a90188435cb289fb00c2b) **VERIFIED**. Its [AI review](https://erdosproblemaday.com/submission/yydptb) included a Lean rebuild and independent recomputation of the four finite checks. A separate AI audit is included in `audit/`.
 
 The Lean 4 proof uses Mathlib and contains no `sorry`. It assumes four published Rosser–Schoenfeld estimates (1962) and trusts four `native_decide` computations. See [the Lean notes](lean/README.md) for the precise assumptions.
