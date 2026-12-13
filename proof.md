@@ -1,19 +1,19 @@
 # The exact bound in Erdős problem 708
 
-**Proposed proof · Research manuscript · 11 December 2026, revision 1 of 12 December 2026**
+**Proposed proof · 11 December 2026 · Revision 2 of 13 December 2026**
 
-*Revision 1 corrects the bound for \(\pi(N/10)\) in Section 4.1. The earlier text used the factor \(1+1.5/v\), but \(\log(N/10)<v\). The corrected inequality holds with margin about \(0.002\). Nothing else changed.*
+*Revision 1 (12 December) corrected the estimate for \(\pi(N/10)\) in Section 4.1. Revision 2 adds related work and explains the alternative proof used in Lean in Section 3.2.*
 
 **Theorem.** Let \(M\ge1\) and \(K\ge0\) be integers. Given any set \(A\subseteq\{1,\ldots,M\}\) of size \(n\), there exists a set of distinct integers \(B\subseteq I=\{K+1,\ldots,K+M\}\) such that
 \[
                    |B|\le 2n,\qquad \prod_{a\in A}a\ \Big|\ \prod_{b\in B}b .
 \]
 
-The conclusion holds for every width and shift. It includes finite arithmetic checks in Section 4. It has not been independently refereed. The whole proof is machine-checked in Lean 4 with Mathlib, in the `lean/` directory of the repository. The Lean proof assumes the four Rosser–Schoenfeld estimates used in Section 4.1 and trusts four `native_decide` finite computations.
+Taking \(M=\max A\) gives the \(2n\) bound in [Erdős problem 708](https://www.erdosproblems.com/708) for every \(n\ge1\). The [Lean 4 formalization](https://github.com/mfflanag1/erdos-708/tree/67c87baa52d138f4d74a90188435cb289fb00c2b/lean) uses Mathlib, assumes the four Rosser–Schoenfeld estimates in Section 4.1 and trusts four `native_decide` computations. [Erdős Problem a Day](https://erdosproblemaday.com/submission/yydptb) reviewed revision 1 (commit `67c87ba`) using AI and rebuilt the Lean proof. Human refereeing is pending.
 
 **Idea.** Match some inputs to distinct primes that divide them. For each match \(a=pm\), reserve one multiple of \(m\) in the target. Maximality of the matching makes these reservations cover every unmatched prime. Only the matched primes can now incur a rounding cost. We assign each of those costs to a distinct source and use two multiples of its cofactor to bound it. Only the first match may lack a second multiple disjoint from the other assignments. The resulting loss is at most \(1/2\), which disappears by integrality.
 
-The analytic input to this argument is a comparison for an independently sampled sublist of prime factors. This builds on the half-sample method in [begcdn's asymptotic proof](https://github.com/begcdn/erdos-708/tree/bb2a4ae9851a5fb7dca7388cc872395f7dbbe42f), especially the file HalfSampleHinge.lean. Our comparison retains a term on the target side that will pay for rounding. We prove the required version in Sections 2–4. All prime factors are counted with their multiplicities.
+**Related work.** On 29 November 2026, [begcdn](https://github.com/begcdn/erdos-708/tree/bb2a4ae9851a5fb7dca7388cc872395f7dbbe42f) posted a proof of the \((2+\varepsilon)n\) bound for every fixed \(\varepsilon>0\) and all sufficiently large \(n\). We adapt begcdn's [half-sample method](https://github.com/begcdn/erdos-708/blob/bb2a4ae9851a5fb7dca7388cc872395f7dbbe42f/HalfSampleHinge.lean), retaining a term on the target side that pays for rounding. On 12 December 2026, [John Tripodo](https://github.com/jjtripodo-lgtm/erdos-708-unrestricted/tree/6219cdae3c8231dd1f90c8592f893a3cda472f8e) (05:47 UTC) and [Rian-T](https://github.com/Rian-T/erdos-708/tree/d14b226db70f2bdb6c8d6d23ed21eea59cb3c69f) (09:49 UTC) posted Lean developments of the \(2n\) bound for every \(n\). Both proof commits precede [the first commit of this manuscript](https://github.com/mfflanag1/erdos-708/commit/e3a18c0377a6a8036c4a23fe2e5677d24d96bcb8) (13:43 UTC).
 
 ## 1. From a weighted comparison to distinct integers
 
@@ -230,7 +230,9 @@ The initial one pays for \(p=2\), where \(C_2=0\). For \(p\ge3,k\ge2\), the firs
 \[
                  2\pi(N/5)\ge\pi(N/4)+\pi(N/10). \tag{12}
 \]
-Its verification is below. This proves (6) in this range.
+Sections 3.3 and 4.1 verify (12), completing the proof of (6) in this range.
+
+**Lean proof without (12).** When \(k=1\) and \(H=\lfloor N/p\rfloor=4\), the quotient interval has at most five consecutive integers. Since \(p\ge5\), we have \(w_p(m)\le 2^{-e(m)}\) with \(e(m)=\mathbf{1}_{2\mid m}+\mathbf{1}_{4\mid m}+\mathbf{1}_{3\mid m}\). For \(m=1,\ldots,12\), the values of \(8\cdot 2^{-e(m)}\) are \(8,4,4,2,8,2,8,2,4,4,8,1\). They repeat modulo 12, and any five consecutive entries sum to at most 26. Thus the quotient sum is at most \(13/4\) (`five_le` in [L6Mid.lean](https://github.com/mfflanag1/erdos-708/blob/67c87baa52d138f4d74a90188435cb289fb00c2b/lean/Erdos708/L6Mid.lean#L326-L526)). Since \(F_p(4)+G_p(4)=9/2\), this gives a saving of \(9/2-13/4=5/4\) in place of the tabulated \(C_p(4)=3/4\). After weighting and subtracting the tail, the prime contributes at least \((1/2)(5/4)-1/2=1/8\) (`tm_four` and `tq_bound`). This removes the only possible loss for \(p\ge3\) in (11).
 
 ### 3.3. The range \(N/3<r\le N\)
 

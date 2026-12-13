@@ -1,6 +1,8 @@
 # Erdős problem #708: a proposed proof that g(n) ≤ 2n
 
-**Status: proposed proof.** The proof has not been refereed by a human. One independent AI audit is included (see `audit/`). The whole proof is machine-checked in Lean 4 with Mathlib, with no `sorry` (see `lean/`). The Lean proof assumes four published Rosser–Schoenfeld estimates (1962), and it trusts four `native_decide` finite checks.
+**Human refereeing is pending.** On 13 December 2026, [Erdős Problem a Day](https://erdosproblemaday.com/day/708-two-n-for-every-n-flanagan-lean-rebuilt) marked [revision 1 at `67c87ba`](https://github.com/mfflanag1/erdos-708/tree/67c87baa52d138f4d74a90188435cb289fb00c2b) **VERIFIED**. Its [AI review](https://erdosproblemaday.com/submission/yydptb) included a Lean rebuild and independent recomputation of the four finite checks. A separate AI audit is included in `audit/`.
+
+The Lean 4 proof uses Mathlib and contains no `sorry`. It assumes four published Rosser–Schoenfeld estimates (1962) and trusts four `native_decide` computations. See [the Lean notes](lean/README.md) for the precise assumptions.
 
 ## Statement
 
@@ -10,7 +12,8 @@ Let M ≥ 1 and K ≥ 0 be integers, and let A ⊆ {1, …, M} have n elements. 
 
 | File | What it is |
 |---|---|
-| `proof.md`, `Erdos-708-exact.pdf` | The manuscript (revision 1, 12 December 2026) |
+| [Source](proof.md), [PDF](Erdos-708-exact.pdf) | The manuscript (revision 2, 13 December 2026) |
+| [Reading guide](READING_GUIDE.md) | The correspondence between the manuscript and the Lean theorems |
 | `verify.py` | Exact-arithmetic checks of the finite steps in Sections 3–4, plus diagnostics |
 | `independent.py` | A second, separately written check of the same finite inequalities |
 | `replay.txt` | Expected output of both scripts |
@@ -24,7 +27,9 @@ Let M ≥ 1 and K ≥ 0 be integers, and let A ⊆ {1, …, M} have n elements. 
 2. **§2.** The half-sample comparison (1) is reduced to an interval inequality (6) for the weight 2^{−Ω_{<r}(m)}. The reduction uses a telescoping expansion and a largest-index divisor expansion.
 3. **§§3–4.** (6) is proved by induction on the length. Lengths up to 2,500 and up to 2,000,000 are covered by finite checks, and larger lengths by explicit Rosser–Schoenfeld estimates.
 
-The method builds on the half-sample approach in [begcdn's asymptotic proof](https://github.com/begcdn/erdos-708/tree/bb2a4ae9851a5fb7dca7388cc872395f7dbbe42f).
+## Revision 2
+
+The introduction credits [begcdn's asymptotic proof](https://github.com/begcdn/erdos-708/tree/bb2a4ae9851a5fb7dca7388cc872395f7dbbe42f) of 29 November and the earlier Lean developments of the 2n bound by [John Tripodo](https://github.com/jjtripodo-lgtm/erdos-708-unrestricted/tree/6219cdae3c8231dd1f90c8592f893a3cda472f8e) and [Rian-T](https://github.com/Rian-T/erdos-708/tree/d14b226db70f2bdb6c8d6d23ed21eea59cb3c69f) on 12 December. Section 3.2 now explains how the Lean proof uses residues modulo 12 to avoid (12). The theorem, Lean sources and verification scripts are unchanged.
 
 ## Revision 1
 
@@ -46,4 +51,4 @@ The audit scripts in `audit/scripts/` also need `scipy` (for `t_algo.py`).
 
 ## Help wanted
 
-Corrections, counterexamples to any lemma, and referee-style reading are welcome. Please open an issue.
+A specialist reading of the sifted interval lemma (6) in §§3–4 would be particularly welcome. The [reading guide](READING_GUIDE.md) maps the three cases of the induction to the Lean proof. Please open an issue with any questions or corrections.
