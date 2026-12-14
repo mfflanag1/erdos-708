@@ -1,0 +1,446 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=16pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor,fancyhdr,fontspec}
+\definecolor{blueink}{HTML}{173752}
+\definecolor{pine}{HTML}{006C64}
+\usepackage[colorlinks=true,urlcolor=pine,linkcolor=pine,hypertexnames=false]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{blueink}ERDŐS \problem\quad / \quad\shorttitle}
+\rhead{\small\sffamily\color{pine}PREPRINT 2\quad 13 DEC 2026}
+\lfoot{\footnotesize\sffamily\color{blueink}Maxwell Flanagan \enspace / \enspace AI-assisted preprint, human review pending}
+\rfoot{\small\sffamily\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\sffamily\color{blueink}#1\par}\nobreak}
+\newcommand{\headline}[1]{{\LARGE\bfseries\sffamily\color{blueink}#1\par}\medskip}
+\newcommand{\labeltext}[1]{\textbf{\color{pine}#1.}\enspace}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\vp}{v_p}
+\newcommand{\divs}{\mid}
+\newcommand{\ph}{\phi}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\card}[1]{\left|#1\right|}
+
+\newcommand{\problem}{708}
+\newcommand{\shorttitle}{EVENTUAL EXACT VALUE}
+\newcommand{\paliy}{https://github.com/DenisUkranian/erdos-708-research/blob/62a747597e212490a5bc533727a148a501cd5ba5/paper}
+\newcommand{\sqpaper}{\href{\paliy/SquareRoot.tex}{Paliy's square-root paper}}
+\newcommand{\pl}[1]{(#1)_+}
+\newcommand{\chen}{\href{https://github.com/zsc907/Erdos_708_strong_conjecture/blob/main/erdos-708-results.md}{Chen, \S2}}
+\hypersetup{pdftitle={An eventual exact value for the Erdos-Suranyi interval product problem},pdfauthor={Maxwell Flanagan}}
+\begin{document}
+\headline{An eventual exact value for the Erdős--Surányi\\[3pt] interval product problem}
+{\large\sffamily Maxwell Flanagan}\hfill{\sffamily 13 December 2026}\par
+
+Let $A$ consist of $n$ distinct integers at least two and put $M=\max A$. In an interval $I$ of $M$ consecutive integers, write $\tau_I(D)$ for the fewest sites whose product is a multiple of $D$. Put $g(n)=\max_{A,I}\tau_I(\prod A)$ and $\Delta(n)=2n-g(n)$ as in \href{https://www.erdosproblems.com/708}{Problem 708}. An interval containing zero needs at most one site, and reflection reduces the rest to $I=(s,s+M]\cap\Z$, $s\ge0$. Each prime power has at least as many multiples in $I$ as in $[1,M]$. Thus $\prod A$ divides $\prod I$.
+
+\labeltext{Theorem} For all sufficiently large $n$,
+\[
+ \boxed{\displaystyle g(n)=2n+1-w(n),\qquad
+ w(n)=\ceil{\frac{\sqrt{24n+1}-1}{2}} .}
+\]
+In particular $g(n)=2n-\sqrt{6n}+O(1)$. The threshold in this argument is unspecified. A Lean 4 proof accompanies this paper. The final section explains how its argument differs from the one below.
+
+\labeltext{Main step} Our \href{https://github.com/mfflanag1/erdos-708/releases/tag/sharp-v1}{previous preprint} proposed a relative error $o(1)$ in the deficit. It found $n-o(n)$ semiprime rows. Here we show that in a minimal obstruction at a record, \emph{every allocated row} must be a semiprime. The smallest prime $t$ would otherwise be at most $M^{1/3}$. Removing one copy of $t$ exposes many sites where we can try to put it back for free. The number of blocked replacements forces a larger exponent of $t$ than all the exceptional rows can supply. This argument concerns polynomial widths. At larger widths a direct grouping argument suffices.
+
+\sect{1\quad The target and the known construction}
+Write $R=\sqrt M$, $d(n)=w(n)-1$ and $B(s)=(s+1)(s+2)/6$. For a nonnegative integer $s$, $s\ge d(n)$ is equivalent to $n\le B(s)$. Thus one extra saved site near the target can pay for order $\sqrt n$ additional rows.
+
+For the lower bound on $g$, use the split construction of erdos-sweep and S.~Keerthan in the form of \chen. With $w=w(n)$, set $a=\floor{(w+1)/3}$ and $b=w-2a$. Choose $a$ primes $p\in[X,1.05X]$ and $b$ primes $q\in[1.2X,1.25X]$ for large $X$. The $pp'$ (including squares) and $pq$ give
+\[
+                a(a+1)/2+ab=\floor{w(w+1)/6}\ge n
+\]
+choices, by the three residues of $w$ modulo three. Use any $n$ of them.
+
+\newpage
+Choose a large positive $x$ by the Chinese remainder theorem with
+\[
+       x\equiv p+p^2\pmod{p^3},\qquad x\equiv q(q-1)/2\pmod{q^2}.
+\]
+Centre $I$ at $x$ with all offsets of absolute value at most $M/2$. Since $M\le1.3125 X^2$, only $x$ can contain two distinct chosen primes. Each has valuation one there. For $p^2$ the only possible offset is $-p$, with valuation exactly two, and no $q^2$ can occur. Thus $k$ sites contribute at most $k+(a+b-1)+a$ units of valuation at the chosen primes. The demand is $2n$, giving $g(n)\ge2n-d(n)$.
+
+\sect{2\quad Repeated products of two primes}
+
+Suppose $k$ rows supply two prime occurrences each, possibly equal. For each product $pq$ the multiplicity is at most $\floor{M/(pq)}$. Using any subset of the occurrences, form groups of size at least two at distinct sites, each group's product dividing its site, with no occurrence reused. The score is the number of occurrences used minus the number of sites used.
+
+\labeltext{Lemma} Along any sequence with $k\to\infty$ and $k-o(k)$ distinct products, score at least $d(k)$ is possible eventually.
+
+\labeltext{Layers} For $j\ge1$ let $G_j$ have the nonloop edges $pq$ occurring at least $j$ times. Choose spanning forests $F_j$ from the highest nonempty layer down, extending $F_{j+1}$ at each step. Write $f_j=|F_j|$. In layer one include vertices bearing loops even if isolated. Count each distinct loop once in the simple graph of layer one. Write $\ell$ for the number of loop copies beyond the first at their respective vertices, and
+\[
+                          h=\ell+\sum_{j\ge2} f_j .
+\]
+In each component of layer one, call a prime small if $p\le R$. Let $U$ consist of small vertices with at least two occurrences outside $F_1$ in the simple graph, counting a loop twice. Write $C$ for the remaining small vertices and $V$ for those above $R$. Among trees containing the prescribed edges of $F_2$, maximize $|U|$, then maximize the number in $C$ with one occurrence outside the tree.
+
+Place each forest edge copy on a multiple of its product, using distinct sites for copies of the same edge. At a site take one occurrence per incident prime. The edges there form a subforest of $F_1$, hence earn at least their number. At each $p\in U$ use one multiple of $p^2$, or as many distinct multiples as there are loop copies if any. Raise the count of $p$ at each to two. Each earns at least one point, including when the site already used $p$ once. Each loop supplies two occurrences. At a vertex without a loop the two spare occurrences lie outside the first forest. Thus the score is at least $S_*+h$ where
+\[
+               S_*=\sum_i s_i,\qquad
+               s_i=|U_i|+|U_i\cup C_i\cup V_i|-1\ge1 .
+\]
+A singleton component has a loop. Distinct prime powers with different bases at the same site always combine.
+
+\newpage
+\sect{2.1\quad Counting with prescribed tree edges}
+We adapt the tree exchange of \chen. In one component put $a=|U|$, $b=|V|$, $c=|C|$, $s_i=2a+b+c-1$. Write $e_i$ for its simple edge count including loops, and $h_i$ for the number of prescribed tree edges from $F_2$.
+
+Suppose $a\ge2$. In the chosen tree delete all edges meeting $C$, except the prescribed ones. Let $r$ count the resulting parts meeting $U\cup V$. The number of tree edges meeting $C$ is at most $c+r-1+h_i$, by counting components after deletion. At most $c$ nontree edges meet $C$.
+
+Of the $K=a(a+1)/2+ab$ potential edges inside $U\cup V$, let $P$ cross between the $r$ parts and let $L$ be the number of missing loops. Any actual crossing edge lies outside the tree. Its tree path contains an unprescribed edge meeting $C$. Exchanging the two would improve one of our objectives unless the crossing edge touches a vertex in $U$ with exactly two occurrences outside the tree. Indeed, if every $U$ endpoint has at least three, each retains at least two, and a touched vertex of $C$ would gain one. Such a limiting vertex has no loop, since the crossing edge itself uses one occurrence. So at most $2L$ crossing edges exist, and at least
+\[
+                     L+\max(0,P-2L)\ge P/2
+\]
+potential edges are missing. For $r\ge2$ fix two vertices of $U$. If in the same part, they give two potential crossing edges per other part. Otherwise use their mutual edge and two per remaining part. Hence $P\ge 2r-3$ and by integrality at least $r-1$ are missing, also true for $r=1$. This proves
+\[
+ e_i\le K+2c+h_i\le B(s_i)+h_i .
+\]
+For the last step use $2c\le ac$ and
+\[
+  (2a+b+c)(2a+b+c+1)-6(K+ac)=(a-b-c)(a-b-c-1)\ge0 .
+\]
+When $a\le1$, at most $1+b$ edges avoid $C$, at most $c$ nontree edges meet $C$, and there are at most $s_i$ tree edges. Thus $e_i\le4s_i$ (if $a=0$ no edge avoids $C$).
+
+\labeltext{Summing} Let $k_0$ count distinct products. We have $S_*\to\infty$ since $k_0\to\infty$ and there are at most $2S_*$ vertices. For $S_*\ge21$, $B(S_*)/S_*\ge4$ and $B(j)/j$ is nondecreasing on positive integers. Since $\sum_i h_i=f_2\le h$, we obtain $k_0\le B(S_*)+h$. Also $G_j$ has at most $f_j(f_j+1)/2$ edges by summing the complete graph bounds on components. Thus
+\[
+                      k\le B(S_*)+2h+h(h+1)/2 .
+\]
+If $S_*+h< d(k)$ along a subsequence, then $h=O(\sqrt k)$ and $k_0\sim k$ force $S_*\sim\sqrt{6k}$ and $h=o(S_*)$. Now $B(S_*+h)-B(S_*)\ge2h+h(h+1)/2$ for large $k$ (the difference after subtraction is $h(S_*-h-6)/3$), contradicting $k>B(S_*+h)$. This proves the lemma.
+
+\newpage
+\sect{3\quad Long intervals, \(\boldsymbol{M\ge (2n)^8}\)}
+
+Put $t=2n$ and $D=\sqrt{M/t}$. A factor at most $M/t$ can always be placed on a fresh site while fewer than $t$ sites are used. A single prime can also be deferred to the end. If the current sites cover $W$ but fail to cover $Wp\mid\prod A$, their $p$-valuation is exactly $v_p(W)$. Full supply then leaves a fresh multiple of $p$. Repeat for each deferred prime.
+
+Call an input an ordinary row if we choose a factorization $de$ with $d\le D$ and with $e$ either prime or at most $M/t$. Use a divisor $d\in[t,D]$ if possible. Without one, the product of the prime factors below $t$ is less than $t$, since a first crossing would be at most $t^2\le D$. All other prime factors exceed $D$ and at most two occur. With at most one, the row is ordinary. The remaining rows are
+\[
+                pqr,\qquad p,q>D,\quad 1\le r<t,\quad p,q\le\sqrt{Mt}.
+\]
+This modifies the thresholds of \sqpaper, \S2.2, to allow any of these cofactors to be attached to any single prime occurrence. The $u$ ordinary rows save $\floor{u/2}$ places by combining their $d$ factors in pairs.
+
+\labeltext{Grouping} Regard each of the $k=n-u$ remaining rows as two prime occurrences and a cofactor $r$. Use groups as in Section 2. Reduce any score to any smaller nonnegative integer by dropping single occurrences and dissolving groups of size one. Keep at most $\floor{k/2}$ points of score, so at most $k$ occurrences are used. Attach the $k$ cofactors arbitrarily to different unused occurrences. Each resulting block is at most $t\sqrt{Mt}\le M/t$. Place groups first, then fresh blocks and finally deferred primes. For score $s_*$ the total budget, including deferred primes, is $2u-\floor{u/2}+2k-s_*\le 2n=t$. Thus fewer than $t$ sites have been used before each fresh placement.
+
+\labeltext{Extra cofactors} Suppose $m$ of the $k$ rows have $r>1$. For rows with $p=q$, give each row a separate multiple of $p^2$ for that prime, possible by distinctness of $r$. Groups for different primes can merge. For the $m'$ nonsquare rows with $r>1$ draw the edge
+\[
+                     x=pq\floor{s/(pq)}+pqr,\qquad y=x-pq .
+\]
+Both ends lie in $I$ because $r\ge2$ and $pqr\le M$. The edge determines $pq$ and $r$, so the graph is simple. At each nonisolated site $x$ let $h_x$ count distinct incident prime labels and let $W=\sum_x(h_x-1)$. Orient each edge independently to a fair endpoint. At each site take one occurrence of each arriving label. Fix one incident label and for each other one choose witnessing edges for the two. Both arrive with probability at least $1/4$. This gives expected score at least $W/4$. A site has degree at most $2\binom{h_x}{2}$. For $T=1+W^{1/3}$ and $W>0$, counting edges incident with $h_x\le T$ and then the remaining edges gives
+\[
+                  m'\le TW+W^2/(2(T-1)^2)\le (5/2)W^{4/3}.
+\]
+Taking the better of the square and nonsquare constructions yields score $\gg m^{3/4}$ before truncation.
+
+
+\newpage
+\sect{3.1\quad The last ordinary row and the record reduction}
+
+Consider a sequence of counterexamples with $n\to\infty$. The actual saving is below $d(n)=O(\sqrt n)$. Thus $u=O(\sqrt n)$, $k\sim n$ and $m=O(n^{2/3})$. In particular $k-o(k)$ products are distinct and there are $k-o(k)$ trivial cofactors. Multiplicity of $pq$ is at most $\floor{M/(pq)}$ by distinctness of the input rows. Section 2 therefore gives $d(k)$ points, below the truncation threshold.
+
+If $u=0$ this suffices. If $u\ge2$, then $u\le3\floor{u/2}$, and $B(d(k)+\floor{u/2})\ge k+u$ once $d(k)\ge7$ by expansion. For $u=1$ we seek one additional saving. Write $a$ for this last row. If $a$ shares no prime with the pair occurrences, put the whole row at any multiple, merging it into a group if necessary. This costs at most one extra site before the fresh placements.
+
+Otherwise write $a=pL$ with $p$ a shared prime. Then $L\le\sqrt{Mt}$. If $L$ has a divisor $d\in[t,D/t]$, attach $d$ to one unused occurrence with trivial cofactor and put $a/d\le M/t$ on a fresh site. This works since $(D/t)\sqrt{Mt}=M/t$ and the chosen score uses at most $2d(k)=o(k)$ occurrences, leaving an unused one among the $k-o(k)$ rows with trivial cofactor. If there is no such divisor, the factors of $L$ below $t$ have product $r<t$ by first crossing. The other primes exceed $D/t$, so at most one occurs since $(D/t)^2>\sqrt{Mt}$. If $L=r$, attach $r$ as above and defer $p$. Finally if $L=qr$, add $pq$ with cofactor $r$ to the pair list and repeat Section 2 on all $n$ pairs. The placement bounds still hold, since $q\le\sqrt{Mt}$. This rules out all long-interval counterexamples.
+
+\labeltext{Records} If the theorem fails for arbitrarily large $n$, choose instances attaining $g(n)$ along a sequence with
+\[
+  0\le\Delta=\Delta(n)<d(n),\qquad \Delta(n-1)\ge\Delta(n),\qquad
+  M<(2n)^8.                                                       \tag{1}
+\]
+Indeed the known $2n$ bound ensures the maximum exists and $\Delta\ge0$. Starting at a violation, step backwards while $\Delta(n-1)<\Delta(n)$. Each step decreases $\Delta$ by at least one and $d$ by at most one for large indices, since $B(j+1)-B(j)=(j+2)/3$. Thus a violation persists and at most $O(\sqrt n)$ steps are needed in terms of the starting index. All limits below are along (1), with $M>n$ and $\log M\asymp\log n$.
+
+\labeltext{Minimal divisor} Put $m_0=g(n)-1$. Choose $T\mid\prod A$ minimal under divisibility with $\tau_I(T)>m_0$, and allocate $T=\prod_{a\in A}b_a$, $b_a\mid a$. Write $P$ for its prime support and $E_p=v_p(T)$. Then
+\[
+   pE_p>M^{1-n/m_0}=R\exp\bigl(-O(\log n/\sqrt n)\bigr).        \tag{2}
+\]
+Indeed a cover of $T/p$ with at most $m_0$ sites has exactly $E_p-1$ units at $p$, since one more would cover $T$. It needs all $m_0$ sites by full supply. Allocate $T/p$ to the sites and let $d$ be a smallest allocated factor. Its site is not divisible by $pd$ and a free multiple of $pd$ could replace it. Therefore $\floor{M/(pd)}\le E_p-1$ and $d\le M^{n/m_0}$, giving (2).
+
+\newpage
+\sect{4\quad The comparison and its remainders}
+
+A prime with $E_p=1$ is called private. If $b_a=pd$ with $p$ private, cover $A\setminus\{a\}$ in the initial subinterval of the required length with $\le g(n-1)\le m_0-1$ sites. If no free multiple of $pd$ exists, one is already selected and its $p$ is spare for $T/b_a$. If $p>2n$, at least $p$ multiples of $d$ are available, a contradiction. Thus all private primes are at most $2n$. By (2) private primes at most $R$ lie in a window of length $O(\sqrt n\log n)$ at $R$, since their existence gives $R\le4n$. Enlarge the window if necessary to length at least $\sqrt n$. The Brun--Titchmarsh bound $\pi(x+y)-\pi(x)\ll y/\log y$ gives
+\[
+             f_0=\#\{p\le R:E_p=1\}=O(\sqrt n).                  \tag{3}
+\]
+
+\labeltext{Inputs from Paliy} We give the details of the reduction to specify exactly the remainders used. For rational prices $0\le z_p\le1$ on $P$ (zero elsewhere), set
+\[
+ W(x)=\sum_p z_p v_p(x),\quad V(x)=\sum_p\min(1,z_p v_p(x)),\quad
+ \phi(t)=(t-1)_+,\; G(t)=\min(1,\phi(t)).
+\]
+We invoke the comparison in \sqpaper, \S2.3, from the \href{\paliy/EP708_Integral_Bound.tex}{companion paper}, Section 3. For every such price vector and $M\ge2401$,
+\[
+ F=\sum_{x\in I}\phi(V(x))-\sum_{i\le M}(V(i)-2)_+\ \ge\ S/2,
+ \qquad S=\sum_{x\in I}G(V(x)).                                 \tag{4}
+\]
+Here and below, sums on the initial interval run from $1$ to $M$.
+
+Take an optimal vertex of the relaxation minimizing $\sum_{x\in I}X_x$ with $0\le X_x\le1$ and $\sum_x v_p(x)X_x\ge E_p$. Its dual maximizes $W(T)-\sum_I\phi(W)$ over nonnegative prices. Clipping prices at one cannot lower the objective, by full supply. Take an optimal rational clipped vector. On fractional sites $W=1$. Select a square full-rank basis of tight prime constraints restricted to these sites, possible by extremality. Each basis row gets a positive integer contribution from the fractional sites. Multiplying by its price and summing shows that the fractional mass is at least the sum of basis prices. Rounding up thus costs at most $\sum_{p\in P}(1-z_p)$.
+
+Put $H(i)=G(W(i))-G(V(i))$, $u(b)=(2-W(b))_+$ and $U=\sum_a u(b_a)$. Pointwise $\phi(W)-\phi(V)=W-V$, whose sum on $I$ dominates its sum on $[1,M]$ by prime-power increments. Also $\phi(t)=G(t)+(t-2)_+$ and $\sum_a (W(b_a)-2)_+\le\sum_{i\le M}(W(i)-2)_+$ by distinctness of $a$. Since the rounded solution has size at least $g(n)$ in total, we obtain
+\[
+                    F+U+\sum_{i\le M}H(i)\le\Delta+\sum_{p\in P}(1-z_p). \tag{5}
+\]
+
+\newpage
+\sect{5\quad Rounding costs at square-root scale}
+
+As in \sqpaper, assign to $q\in P$ the sum $h_q$ of $H$ on powers $q^j$ and on $p^j q$ for $p\ne q$, always with $j\ge2$ and argument at most $M$. These index sets are disjoint. Write
+\[
+\begin{split}
+ u_q&=\min(1-z_q,h_q),\qquad
+ w_q=\min\bigl(1-z_q-u_q,\ \max_{d\le M/q}G(V(d))\bigr),\\
+ c_q&=1-z_q-u_q-w_q,\qquad
+ D_H=\sum_{i\le M}H(i)-\sum_q u_q,\qquad
+ \sigma(b)=\sum_{p\mid b}v_p(b)c_p/E_p\quad(b\mid T).
+\end{split}
+\]
+Thus $D_H\ge0$ includes the excesses $h_q-u_q$ and every unassigned term. Equation (5) gives
+\[
+             F+D_H+\sum_a\bigl(u(b_a)-\sigma(b_a)\bigr)
+                         \le\Delta+\sum_q w_q.                    \tag{6}
+\]
+If $w_q\ge t>0$, some $d\le M/q$ has at least $q$ multiples on which $G(V)\ge t$. With $N_t$ the total count of such sites, at most $\pi(N_t)$ primes qualify. Hence for each fixed $\epsilon>0$,
+$\sum w_q\le\epsilon S+O_\epsilon(1)$ by integration and $\pi(y)=o(y)$.
+
+We use the residual tests, for $q^j\le M$ and $d\le M/q$,
+\[
+ c_q\le 1-z_q,\quad c_q\le(2-(j+1)z_q)_+,\quad
+ c_q\le(2-z_q-W(d))_+.                                          \tag{7}
+\]
+For $c_q>0$, $h_q+\max_{d\le M/q}G(V(d))<1-z_q$. The power $q^j$ alone gives the second test since $H(q^j)=G(jz_q)$. For $p^i\Vert d$ with $iz_p>1$, $H(p^i q)$ contributes at least $iz_p-1$, since truncation would exhaust the budget. This also holds for $p=q$ using $q^{i+1}$. Thus $h_q\ge W(d)-V(d)$, and the maximum is at least $V(d)-1$. In particular $c_q\le u(b)$ when $q\mid b\le M$, and $c_q\le2(1-W(b))_+$ when $q\mid b\le R$ by using $b^2/q$.
+
+\labeltext{First estimate} If $b\mid T$, $b\le M$ has no private prime at most $R$, then $\sigma(b)\le u(b)$ for large $n$. Indeed factors $p\le R/(\log R)^2$ contribute $o(1)$ in total to $\sum v_p(b)/E_p$ by (2). There are at most two remaining occurrences, since $(R/(\log R)^2)^3>M$. If all $E_p\ge2$, these contribute at most $5/6$ to the share sum unless both have $E_p=2$. Thus (7) suffices outside this exception. In the exception $b=pqy$ with $y\le4$ by (2). If either main cost vanishes, the positive-cost shares sum to less than one. If $\sigma(y)=0$, use (7) directly. Otherwise $y$ is a power of a single prime of positive cost, so $W(y)=o(1)$ by (7). At least one of $p,q$ is at most $R$, so one price is below $2/3$ and the other is at most one. Hence $W(b)+\sigma(b)\le 1+(z_p+z_q)/2+o(1)<2$.
+
+\newpage
+\sect{6\quad Concentration of the source prices}
+
+In the other case write $b=qd$ with $q>R$ private and $d\le R$. If $W(d)\ge1$, (7) gives $\sigma(d)=0$ and $c_q\le u(b)$. Otherwise we need $\sigma(d)\le1-W(d)$. This follows from the squared test in (7) when the positive-cost shares of $d$ sum to at most $1/2$. The only possible exception has one $p$ with $E_p=2$, $c_p>0$, and $d/p\le2$ by (2). An exception requires $d=2p$ and $c_2>0$, whence $z_2=o(1)$ and $z_p<2/3$. Then $W(d)+\sigma(d)\le(1+z_p)/2+o(1)<1$, as required.
+
+Erase private primes at most $R$ and restore them one at a time. Each restoration increases $\sigma-u$ by at most $c_p+z_p\le1$. By (3), (4), (6) and the estimate for $w_q$ with $\epsilon=1/4$,
+\[
+          F+D_H+S=O(\sqrt n),\qquad \sum_q w_q=o(\sqrt n).        \tag{8}
+\]
+
+\labeltext{Powers} For every fixed $\delta>0$ we have
+\[
+                jz_p>1+\delta\quad\Longrightarrow\quad
+                M/p^j\ll_\delta \sqrt n\qquad(p^j\le M).          \tag{9}
+\]
+Here is the width argument of \sqpaper\ with variable threshold. By monotonicity it suffices to prove this for $0<\delta<1/4$. Take $N=\floor{M/p^j}$ large, $L=\floor{\sqrt{N/9}}$, and $\nu=\sum_{q\le L,q\ne p}z_q/q$ over primes. For $\nu\ge10^{-4}$, sample $N$ consecutive quotients $y$ of multiples of $p^j$ in $I$. The variable $Y=\sum_{q\le L,q\ne p}z_q\ind_{q\mid y}$ has mean $\ge8\nu/9$ and second moment $\le(10/9)(\nu+\nu^2)$ by counting single and double divisibilities. Since $G(V(p^jy))\ge\min(1,Y)$, Cauchy--Schwarz gives $S/N\ge(\E Y)^2/\E(Y+Y^2)\gg1$.
+
+For $\nu<10^{-4}$ at least $L^2/10$ integers $v\le L^2$ have all prime factors at most $L$, by the union bound and $\sum_{L<q\le L^2}1/q=\log 2+o(1)$. Their total $W$ away from $p$ is at most $2\nu L^2$. For $\gg N$ such $v$ it is at most $1/4$. Choose $q\in\{2,3\}$ different from $p$, so $z_q\le3\nu$. The distinct $i=p^jq^2v\le M$ have $V(i)<1.5$ and $W(i)-V(i)>\delta$, so $H(i)\ge\delta$. All are unassigned in $D_H$ owing to the two squares. This proves (9).
+
+For fixed $y$ we now have $W(y)=o(1)$, by applying (9) to arbitrarily large fixed powers of its prime factors. To see $U=o(n)$, fix $B>2$. Private primes contribute $o(n)$ to $\sum c_p$ since $p\le2n$. Primes with $E_p\ge B$ number at most $4n/B$ for large $n$, since $p^{E_p}\ge M^{B/4}$ by (2) and $T\le M^n$.
+
+\newpage
+\sect{7\quad Total mass on the translated interval}
+
+For $2\le E_p<B$, (2) gives $p\ge R/(2B)$. At most two such occurrences appear in $b_a$. If there is one, it contributes at most $u(b_a)/2$ to $\sigma$ by (7). With two, write $b_a=pqy$, $y\le4B^2$. Their contribution is at most $(2-z_p-z_q)/2\le u(b_a)/2+o_B(1)$, since $W(y)=o_B(1)$ for fixed $B$. Thus (6) gives $U\le U/2+4n/B+o_B(n)$. Taking $n$ and then $B$ to infinity yields $U=o(n)$.
+
+\labeltext{A bounded overlap estimate} We claim
+\[
+                       \sum_{x\in I}\phi(V(x))\le n^{1/2+o(1)}.   \tag{10}
+\]
+The distinction from $S$ in (8) is that a site can have arbitrarily large uncapped mass as the shift varies. For $i\le M$ with $V(i)>2$, remove its largest prime factor once, writing $i=pd$. Then $V(i)-2\le V(d)-1$ because a single layer has weight at most one. For each resulting $d$, put $K=\floor{M/d}$. Every prime of $d$ is at most $p\le K$ and there are at most $K$ choices of $p$. Since each prime contributes at most one, $V(d)\le\log_2 M$. In particular $(V(d)-1)_+\le(\log_2 M)G(V(d))$, whence
+\[
+ \sum_{i\le M}(V(i)-2)_+
+ \ll (\log M)\sum_{d}K\,G(V(d)).
+\]
+Here and below the sum runs over distinct resulting $d$. Take $K$ consecutive quotients $y$ with $dy\in I$, and define
+\[
+                  L_K(x)=\prod_{\substack{q\le K\\q\ {\rm prime}}}
+                        q^{\min(v_q(x),\floor{\log M/\log q})}.
+\]
+The mean of $\log L_K(y)$ is at most
+\[
+        \sum_{q\le K}\frac{\log q}{q-1}+\frac{\pi(K)}K\log M
+                    \ll\log M ,
+\]
+by counting multiples of prime powers and the elementary Chebyshev estimate. For at least half these $y$, $L_K(y)\le M^{C_0}$ for an absolute $C_0$. Retain those sites $x=dy$. They satisfy
+\[
+                       d\mid L_K(x),\qquad L_K(x)\le d L_K(y)\le M^{C_0+1}.
+\]
+
+For a fixed $x$ appearing on any lists, take the \emph{largest} $K$ among its retained appearances. The corresponding $L_K(x)$ is polynomially bounded, and by nestedness it is divisible by every $d$ whose list contains $x$. The number of retained lists through $x$ is therefore $M^{o(1)}$ by the divisor bound, uniformly in the shift. Since $G(V(x))\ge G(V(d))$,
+\[
+                 \sum_d K G(V(d))\le 2 M^{o(1)} S.
+\]
+Now use (8), the definition of $F$, and $M<(2n)^8$ to obtain (10).
+
+\newpage
+\sect{8\quad Almost every source is a semiprime}
+
+Mark the sites with $V(x)\ge1.1$. There are $O(\sqrt n)$ by (8). We first show that only $o(n)$ source rows have $V(a)<1.95$. Since $U=o(n)$ and $W(a)\ge W(b_a)$, we can assume $W(a)\ge1.98$. Then $H(a)\ge0.03$ and some $p^j\Vert a$ has $jz_p\ge1.03$ since only one prime can be capped when $V(a)<1.95$. By (9) with $\delta=0.02$, $a/p^j\ll\sqrt n$. The unassigned $H$ terms total $O(\sqrt n)$. This includes $p^j q$ with $q\notin P$. Among assigned terms of the form $p^j q$ only $q\ll\sqrt n$ can occur, and their total is at most $D_H+\sum_{q\ll\sqrt n}u_q=O(\sqrt n)$. For pure powers, each relevant base has
+\[
+ h_p-u_p\ge G(jz_p)+G((j-1)z_p)-(1-z_p)\ge0.96
+\]
+using $jz_p\ge1.98$ and the Lipschitz property of $G$. When $j=2$ the second term is $G(z_p)=0$. There are $O(\sqrt n)$ such bases and only $O(\log M)$ powers per base.
+
+Consider now $V(a)\ge1.95$. Write its prime occurrences with layer weights
+$\min(1,jz_p)-\min(1,(j-1)z_p)$, whose sum is $V(a)$. Any chosen submultiset of occurrences yields a divisor whose capped weight is at least the chosen sum, by decreasing layer weights.
+
+\labeltext{Many small layers} If layers of weight below $0.05$ contribute at least $0.2$, remove a selection of weight in $[0.1,0.15]$, with product $b$. We have $b>M^{1/40}$ for large $n$. Otherwise $W(b^{16})\ge1.6$ with $b^{16}\le M^{0.4}$. By (9) every prime contribution there is at most $1.01$, and $V(b^{16})\ge1.6/1.01$. Its $\gg M^{0.6}$ marked multiples contradict (8). Thus $d=a/b$ satisfies $V(d)\ge1.8$ and $K=\floor{M/d}\gg M^{1/40}$. All its multiples are marked. For each $d$ there are $\gg K^2$ ordered pairs of distinct such multiples. A pair occurs for at most $M^{o(1)}$ possible $d$, by the divisor bound on its difference. Summing over distinct $d$ gives $\sum K^2\ll nM^{o(1)}$. At most $\sum K=o(n)$ original rows arise.
+
+\labeltext{Few small layers} Otherwise the layers of weight at least $0.05$ have sum above $1.75$, and we select at most 36 of them with sum above $1.75$. If $a$ has at least three prime factors counted with multiplicity, these yield a proper divisor $d$ with $V(d)\ge1.1$. With two such layers keep both, and with at least three drop the lightest. Use the ordered pair $x=d\floor{s/d}+a$, $x-d$ in $I$. Both ends are marked, and the pair determines $a$. By (10) only $o(\sqrt n)$ sites have $V(x)>n^{1/200}$, so pairs touching one cost $o(n)$ rows. At every other marked $x$ there are at most $20n^{1/200}$ distinct prime labels with price $\ge0.05$ dividing $x$. Hence only $O(n^{36/200})$ choices of $d$ per $x$, again giving $o(n)$ rows. Since $V(a)>1$ requires distinct bases, this proves the claim.
+
+\newpage
+\sect{9\quad Prices on small primes}
+
+We have $n-o(n)$ distinct products $pq$ of different primes. In particular $M/n\to\infty$, since semiprimes have density zero. For example, outside the first finitely many prime divisors, the density is bounded by a finite Euler product tending to zero, and the semiprimes divisible by each fixed prime have density zero. Thus $R/\sqrt n\to\infty$. For every fixed $C\ge1$,
+\[
+              \max_{d\le CR}W(d)\le1+o_C(1).                      \tag{11}
+\]
+Indeed $G(V(d))\ll_C S/R=o(1)$ by counting multiples. For each fixed $\delta>0$, $p^j\mid d$ implies $M/p^j\ge R/C$, eventually exceeding any fixed multiple of $\sqrt n$. By (9), $jz_p\le1+\delta$ uniformly. Hence $W(d)\le (1+o_C(1))V(d)$.
+
+We sharpen the restoration estimate in Section 6. If a row contains a private $p\le R$, write $b_a=pd$, where $d\le(1+o(1))R$ by (2). Then
+\[
+                           W(d)+\sigma(d)\le1+o(1).
+\]
+If all primes of $d$ are at most $R/(\log R)^2$, then $\sigma(d)=o(1)$ by (2), and use (11). Otherwise there is just one larger occurrence $q$, and $d/q\le2(\log R)^2$. This leftover has weight $o(1)$ by raising it to any fixed power in (11). Its share is $o(1)$, and $z_q+c_q/E_q\le1$. Since $z_p+c_p\le1$, the row satisfies $u(b_a)-\sigma(b_a)\ge-o(1)$. By (3) the sum of all negative parts is $o(\sqrt n)$. From (6) and (8) we obtain
+\[
+                 F+D_H\le\Delta+o(\sqrt n),\qquad
+                 \sum_a (u(b_a)-\sigma(b_a))_+=O(\sqrt n).       \tag{12}
+\]
+
+For any fixed $0<\epsilon<0.05$, all but $o(n)$ rows are products $pq$ with $z_p,z_q\ge1-\epsilon$ and $b_a=pq$, by $U=o(n)$. Let $\mathcal G_\epsilon$ be the graph of these rows. Each edge has a multiple in $I$, and a site used by $h\ge2$ distinct endpoints of edges placed there has $\phi(V(x))\ge(1-\epsilon)h-1\gg h$. By (10) the graph has at most $n^{1/2+o(1)}$ vertices. For each edge choose a small endpoint $p\le R$ (either if both are small), for which $c_p=0$ by (7) with $j=2$. Since the other share is at most $1-z_q$, its row contributes at least $1-z_p$ to the last sum in (12). Discarding $O(n^{5/6})$ edges, we may take the small endpoint price to be at least $1-n^{-1/3}$. Therefore there are $n^{1/2-o(1)}$ or more such small vertices. Call this set $B_0$. Fix $\epsilon=0.01$ for the next price estimate only.
+
+For any prime $t\le M^{0.26}$, sum over multiples of $pt$ with $p\in B_0$, $p\ne t$. At a fixed site with $t\mid x$, the sum of $(z_t+z_p-1)_+$ over the qualifying $p\mid x$ is at most $\phi(V(x))$, by retaining just positive summands. Hence
+\[
+   (|B_0|-1)\floor{R/t}(z_t-n^{-1/3})_+\le n^{1/2+o(1)}.
+\]
+Since $R/t\ge M^{0.24}$, this gives $z_t\le n^{-1/3}+n^{-0.24+o(1)}\le n^{-1/5}$ eventually, uniformly in this range.
+
+
+\newpage
+\sect{10\quad Which allocated rows can still occur?}
+
+We now use the actual factors $b=b_a$ of the minimal divisor $T$. The $a$ are distinct, but the $b$ need not be. Call $a$ a core row if $a=b=pq$ for distinct primes priced at least $0.99$. There are $n-o(n)$ core rows by Section 9. Write $\Omega$ for the number of prime factors with multiplicity, with $\Omega(1)=0$.
+
+\labeltext{Deletion} For every row $a$, the product $T/b$ has a cover using at most $g(n-1)\le g(n)-2$ sites, by (1) applied to the remaining inputs in a subinterval. Thus $\Omega(b)\ge2$ by full supply. Also $b$ cannot be a product $qp$ with $q$ private. Indeed, if there is no free multiple of $qp$, a selected multiple supplies the spare $q$ since $q\nmid T/b$. The prime $p$ can then be deferred as in Section 3. Either way one extra site suffices.
+
+\labeltext{Private factors} If $q\mid b$ is private, write $b=qy$, so $y\le(1+o(1))R$ by (2). By Section 9 the factors at most $M^{0.26}$ in $y$ have total weight $o(1)$, and by (2) their total $\sigma$ is $O(M^{0.26}\log M/R)=o(1)$. There is at most one larger occurrence $p$ in $y$. If present, $p$ is nonprivate, since two private primes have product $(1-o(1))M$ or larger and would leave $b=qp$. Thus
+\[
+ u(b)-\sigma(b)\ \ge\ 1-W(y)-\sigma(y)
+                   \ \ge\ (1-z_p)/2-o(1),
+\]
+with $z_p=0$ if absent. By (12) all but $O(\sqrt n)$ such rows have $z_p\ge0.9$. These remaining private rows satisfy
+\[
+             b=qpr,\quad r\ge2,\qquad p\gg R/n^{1/4},
+             \qquad q\ll R n^{1/4}/r .                             \tag{13}
+\]
+Indeed $p\le(1+o(1))R/2$ by deletion, so (9) applies to $p^2$. The private primes $q$ in these rows are all distinct.
+
+\labeltext{No private factor} For other rows $\sigma(b)\le u(b)/2+o(1)$ uniformly. Occurrences at most $R/(\log R)^2$ contribute $o(1)$ to $\sigma$ by (2). If there is only one larger occurrence, use (7) and $E_p\ge2$. If there are two, $p,q$, the remaining factor is at most $(\log R)^4$ and has weight $o(1)$ by Section 9. Their contribution is at most $(2-z_p-z_q)/2$, even for $p=q$. Hence only $O(\sqrt n)$ of these rows have $W(b)<1.98$, by (12).
+
+\newpage
+\sect{10.1\quad Capped powers and marked pairs}
+
+\labeltext{Capped powers} Only $O(\sqrt n)$ rows have $W(b)\ge1.98$ but $V(b)<1.95$. Each has a prime power dividing $b$ with price sum above $1.02$, since at most one base is capped. For each such base $p$, take the least $j$ with $jz_p>1.02$ and put $K_p=\floor{M/p^j}$. Then $j\ge2$ and $K_p=O(\sqrt n)$ by (9). For $K_p$ above a sufficiently large absolute constant choose $l\in\{2,3\}$ different from $p$ and take
+\[
+             i=p^j l^2 v,\qquad v\le K_p/9,\quad
+             \text{all prime factors of }v\text{ at most }\sqrt{K_p/9}.
+\]
+There are $\gg K_p$ choices as in Section 6. Every prime factor of $l^2v$ is $O(n^{1/4})<M^{0.26}$ eventually, so Section 9 gives $W(l^2v)=o(1)$ uniformly. Hence $V(i)\le1+o(1)$ and $H(i)\ge0.01$. These indices have two squares and are unassigned in $D_H$. They are disjoint across bases since $p^j\gg M/\sqrt n$ and $p^j>R$ eventually by $R/\sqrt n\to\infty$. Thus the sum of these $K_p$ is $O(\sqrt n)$ by (8).
+
+For bounded $K_p$, write $p^h\Vert b$. Then $hz_p\ge1.98-o(1)$, since $b/p^h$ is bounded. As in Section 8, $H(p^h)+H(p^{h-1})-(1-z_p)\ge0.9$ eventually, so $D_H$ bounds the number of such bases by $O(\sqrt n)$. In both cases there are at most $K_p$ possible \emph{original} inputs $a$ per base. This proves the claim.
+
+\labeltext{Two large factors} Apart from $O(\sqrt n)$ exceptions and (13), we have $V(b)\ge1.95$. From $b$ choose two distinct primes $p,q>M^{0.26}$ with $z_p+z_q\ge1.2$. Indeed the smaller factors have weight $o(1)$ and at most three larger occurrences fit. With three distinct bases take the two heaviest. With a repeated base the other price is at least $0.95-o(1)$ and the repeated price at least $0.475-o(1)$.
+
+Write $d=pq$, $K_d=\floor{M/d}$. All multiples of $d$ are marked as in Section 8. For the distinct such $d$ with $K_d\ge2$ we have
+\[
+                            \sum_d K_d^2=O(n).                     \tag{14}
+\]
+Each gives at least $K_d(K_d-1)$ ordered pairs of distinct marked sites. Their nonzero difference in absolute value is less than $M$ and contains at most three distinct primes above $M^{0.26}$. Thus a pair is counted by at most three $d$. There are $O(\sqrt n)$ marked sites by (8). The constant overlap in (14) will matter when $M$ is close to $n$.
+
+\newpage
+\sect{11\quad An upper bound for the smallest-prime demand}
+
+Let $t$ now denote the smallest prime dividing $T$. Suppose on a subsequence that $t\le M^{1/3}$. We claim that
+\[
+             E_t\ll \frac{n}{t}+
+                    \frac{R n^{1/4}\log n}{t}+ n^{1/2+o(1)}.      \tag{15}
+\]
+The $O(\sqrt n)$ exceptions contribute $O(\sqrt n\log n)$. Every row in (13) has $t\le r$, since $r>1$ divides $T$. Thus its private prime is $\ll Rn^{1/4}/t$. Distinctness of those primes and $\Omega(b)=O(\log n)$ give the middle term.
+
+For the rows assigned $d$ in Section 10.1, first suppose $b=d$ and $t\mid d$. Write $d=tq$. Since the original rows are distinct, at most $K_d$ rows give this $d$, so we may assign them distinct multiples of $d$ in $I$. A site with $h$ assignments has $h$ distinct partners $q$, each of price at least $0.2$. For $h\ge1$, one pair already gives $V\ge1.2$ and the others add at least $0.2$ each. Thus the number of these rows is $\le5\sum_I\phi(V)=n^{1/2+o(1)}$ by (10).
+
+Otherwise $b/d>1$, so $K_d\ge b/d\ge t$. For each $d$ at most $K_d$ original rows occur. Each contributes at most $1+\log_t K_d\ll K_d/t$ at $t$ (use $\log_t K_d=1+\log_t(K_d/t)$). Equation (14) now bounds the total by $O(n/t)$, proving (15).
+
+\labeltext{A second estimate for short widths} If $R\le n^{2/3}$, then
+\[
+                       \sum_{a\ \mathrm{outside\ the\ core}}\Omega(b_a)=o(n).
+                                                                    \tag{16}
+\]
+Indeed the exceptions and (13) contribute $O((\sqrt n+Rn^{1/4})\log n)=o(n)$. Of the other noncore rows, those with $b=d$ contribute $o(n)$ since there are $o(n)$ noncore rows in all. When $b/d>1$, each contributes at most $2+\log_2 K_d$. For fixed $A_0\ge2$ the rows with $K_d\le A_0$ contribute $o_{A_0}(n)$. The sum over larger $K_d$ is bounded by
+\[
+       \sum_{K_d>A_0} K_d(2+\log_2 K_d)
+        \ll n \sup_{x>A_0}(2+\log_2 x)/x
+\]
+by (14). Letting $A_0$ grow proves (16). At all polynomial widths we will also use $\sum_{a\ \mathrm{outside\ the\ core}}\log b_a=o(n\log n)$, immediate from the count of such rows.
+
+\newpage
+\sect{12\quad Replacing a site forces too many copies of \(t\)}
+
+Cover $T/t$ with $m_0=g(n)-1=2n-O(\sqrt n)$ sites as in (2). Allocate its prime occurrences to these sites, keeping their row labels. Call the occurrences from core rows core occurrences. Discard the core row affected by the removal of $t$ from this designation, if any. Put
+\[
+       L=1\ \text{if }R\le n^{2/3},\qquad L=n^{1/100}\ \text{otherwise}.
+\]
+At all but $o(n)$ sites the product of allocated noncore factors is at most $L$, by (16) or the logarithmic estimate after it. At most one of these sites has no core occurrence. Indeed two could be merged onto a fresh multiple of their product, since $\floor{M/L^2}>2n$ eventually in either range, contradicting minimality of the cover of $T/t$. Hence $2n-o(n)$ sites carry a core occurrence. There are at most $2n$ such occurrences, so only $o(n)$ of them can be on sites with two or more. It follows that all but $o(n)$ core occurrences are alone among core occurrences at a site with allocated product $pe$, $e\le L$.
+
+In each intact core row choose a prime $p\le R$. For $n-o(n)$ rows its occurrence lies at a site as just described. Let $\mathcal P$ be the set of distinct such $p$, and for each retain one witness with cofactor $e_p$. Then
+\[
+            |\mathcal P|\ge n^{1/2-o(1)},\qquad
+            \sum_{p\in\mathcal P} M/p\gg n\log n .               \tag{17}
+\]
+The first follows from the $n^{1/2+o(1)}$ vertex bound in Section 9 and distinct core pairs. The second follows since there are at most $\pi(M/p)\ll (M/p)/\log n$ partners per $p$, with $M/p\ge R$.
+
+Every multiple of $tpe_p$ in $I$ is already selected. Indeed the other sites cover $T/(tpe_p)$ by allocation. A free multiple could therefore replace the witness and give a cover of $T$ with $m_0$ sites. This also works if $p=t$ or $t\mid e_p$. There are at most $E_t-1$ selected sites divisible by $t$, by the exact valuation in (2). At a site counted for $h\ge2$ different $p$, $V\ge0.99h$ so $h-1\le2\phi(V)$. Since $R/(tL)\to\infty$, (10) gives
+\[
+       \frac1{2tL}\sum_{p\in\mathcal P}M/p
+       \le\sum_{p\in\mathcal P}\floor{M/(tpe_p)}
+       \le E_t-1+2\sum_I\phi(V)\le E_t+n^{1/2+o(1)} .             \tag{18}
+\]
+If $R\le n^{2/3}$, the left side is $\gg n\log n/t$ by the second bound of (17). This contradicts (15), since $Rn^{1/4}\le n^{11/12}$ and $t\le n^{4/9}$. Otherwise the first bound of (17) gives at least $n^{0.49-o(1)}R/(2t)$, which dominates all three terms of (15) since $R>n^{2/3}$ and $R/t\ge R^{1/3}$. Thus $t>M^{1/3}$ eventually.
+
+\newpage
+\sect{13\quad Finishing the proof}
+Each $b_a\le M$ now has at most two prime factors with multiplicity, and deletion in Section 10 gives at least two. Each product $pq$ occurs at most $\floor{M/(pq)}$ times since $pq\mid a$ and the $a$ are distinct. Moreover $n-o(n)$ of the products are distinct by Section 9. Apply Section 2 with $k=n$ in $I$. After using the groups, defer every remaining prime occurrence individually by full supply as in Section 3, since $T\mid\prod I$. This covers $T$ with at most $2n-d(n)$ sites, contrary to $\tau_I(T)=g(n)>2n-d(n)$ in (1). Together with Section 1 this proves the eventual equality. \hfill$\square$
+
+\sect{Sources and scope}
+
+
+\labeltext{Earlier results} Erdős and Surányi posed the interval product problem in \href{https://www.renyi.hu/~p_erdos/1959-07.pdf}{their 1959 paper, \S9}. This note studies the least uniform upper budget for the number of chosen sites. The distinction matters when some intervals have fewer sites than the worst-case budget.
+
+The \href{https://github.com/aliromman/math/tree/1c1e6c234b34c61797b55ebc1f77de23ee5596e2/conjectures/ErdosSuranyi708}{development by Ali Romman} includes the factor-two bound. The \href{https://github.com/begcdn/erdos-708/tree/bb2a4ae9851a5fb7dca7388cc872395f7dbbe42f}{half-sampling argument of begcdn} is an antecedent of the comparison (4). Other accounts of $g(n)\le2n$ include those of \href{https://github.com/jjtripodo-lgtm/erdos-708-unrestricted/tree/6219cdae3c8231dd1f90c8592f893a3cda472f8e}{John Tripodo}, \href{https://github.com/Rian-T/erdos-708/tree/d14b226db70f2bdb6c8d6d23ed21eea59cb3c69f}{Rian-T} and \href{https://github.com/mfflanag1/erdos-708/tree/6401012a703caa6eeafb09dc6829d6f88d43ef85}{the author's earlier manuscript}. No part of the new upper bound requires that manuscript's particular proof.
+
+For the lower construction see \href{https://isitsolved.com/journal/71cd057a4258}{erdos-sweep with S. Keerthan} and \href{https://github.com/zsc907/Erdos_708_solution/blob/ee6aa1381f356ab527f8626c54e4698ab930e268/paper/erdos-708-paper-arxiv-en.tex}{Zhisui Chen}. The semiprime forest method follows \href{https://github.com/zsc907/Erdos_708_strong_conjecture/blob/main/erdos-708-results.md}{Chen's notes, \S2}. See also \href{https://github.com/jjtripodo-lgtm/erdos-708-sharp-blocks}{Tripodo's exact result for a restricted class of blocks}.
+
+\labeltext{Main dependency} Denis Paliy's \href{\paliy/EP708_Integral_Bound.tex}{\emph{An integral bound for Erdős Problem 708}} and \href{\paliy/SquareRoot.tex}{\emph{A square-root deficit for the Erdős--Surányi interval product problem}} supply the comparison and the existing unrestricted estimate $\Delta(n)=\Theta(\sqrt n)$. Sections 3--6 above adapt the record, valuation, linear programming and residual arguments of the latter paper. Our Sections 4--9 reproduce the concentration argument from the \href{https://github.com/mfflanag1/erdos-708/releases/tag/sharp-v1}{earlier preprint} with the polynomial cutoff raised from exponent five to eight. Only $\log M\asymp\log n$ and $M^{o(1)}=n^{o(1)}$ are used from the upper cutoff there.
+
+\labeltext{What changes here} Section 2 adapts Chen's exchange argument by prescribing edges to accommodate parallel copies. Section 3.1 handles one ordinary row. Sections 10--12 use the least prime of $T$ to eliminate all remaining rows with more than two factors. The proof does not give a threshold such as $n=11$ for unrestricted inputs.
+
+\labeltext{Authorship and review} Maxwell Flanagan directed this AI-assisted investigation. OpenAI Codex developed the argument and prepared the manuscript. Anthropic Claude (Fable) developed the Lean formalization using the sources credited here. Human refereeing is pending. No priority claim is made.
+
+\newpage
+\sect{Guide to the Lean proof}
+
+The \href{https://github.com/mfflanag1/erdos-708/tree/eventual-v1/eventual}{source and replay instructions} accompany this version. The formal proof establishes the theorem on the first page. The following guide identifies places where checking the theorem in Lean required a different argument or choice of parameters. The alternative arguments in the text remain subject to review.
+
+\labeltext{Statement and lower bound} The definition of $g$ comes from \href{https://github.com/DenisUkranian/erdos-708-research/tree/9726e364d0d1a15eb68c1f048c9fec614e08848c/lean/src}{Denis Paliy's Lean development}. In \texttt{EventualTarget}, $w$ is the least natural number with $6n\le w(w+1)$. This is the ceiling on page one. The lower bound holds for every positive $n$. The record argument in \texttt{good\_of\_step} transfers the upper bound to all sufficiently large $n$.
+
+\labeltext{Sections 2--3.1} The formal proof of \texttt{pair\_cover} in \texttt{EventualPairs} uses \href{https://github.com/jjtripodo-lgtm/erdos-708-sharp-blocks/tree/9bd6d42bc80577ccd3edebdc87960b2f7c2cfb58/SharpBlocks}{John Tripodo's colored graph bound}. Each row is an edge colored by a site divisible by its product. Equal products use distinct sites. Keep one loop per prime in the graph and score the other loops on separate multiples of the square for that prime. For $k\ge18$ rows the saving $\sigma$ satisfies $6k\le(\sigma+1)(\sigma+2)$ without any hypothesis on how many products are distinct.
+
+For $n\ge100$ and $M\ge(2n)^5$, \texttt{EventualWide} first excludes all prime divisors of the minimal obstruction $T$ up to $2n$. Among rows outside the pair argument, count units, primes and composites with a small prime by $u_0,u_1,u_4$. Their saving $j=2u_0+u_1+\floor{u_4/2}$ satisfies $3j\ge u_0+u_1+u_4$ except for a lone composite. That exception uses a least common multiple and a greatest common divisor.
+
+\labeltext{Sections 4--10.1} The \texttt{Sharp} modules prove the concentration estimates and the earlier sharp asymptotic. To bound $E_t$, the formal argument separates rows with $V\ge1.95$, those with $V<1.95$ and $W\ge1.98$, the remaining rows with excess at least $1/200$, and rows of shape (13). The second class uses the earlier bound \texttt{low\_rows\_count}. See \texttt{EventualClassify} and \texttt{EventualUpper}.
+
+\labeltext{Sections 11--13} The proof uses $x=270000c_0^2+1$ in (16) and applies the density estimate to the least prime factors from a subset of the good rows. It takes $L=1$ for $M^3\le n^4$ and $L=\floor{(2n)^{1/100}}$ otherwise. The theorem \texttt{leastPrime} in \texttt{EventualFinal} rules out $t^3\le M$ in the remaining case. Deletion and the pair bound finish the argument in \texttt{EventualNarrow}.
+
+\labeltext{Independent statement check} \texttt{EventualCheck} spells out the least-integer condition in two ways directly against Paliy's $g$. The axiom reports for both theorems and the four checks list only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+\end{document}

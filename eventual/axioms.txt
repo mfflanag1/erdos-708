@@ -1,0 +1,6 @@
+'check_eventual_exact_find' depends on axioms: [propext, Classical.choice, Quot.sound]
+'check_eventual_exact_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'check_eventual_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'check_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eventual708.eventual_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp708.erdos708_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -8,7 +8,7 @@ For an $n$-element set $A$ of distinct integers at least two, put $M=\max A$. Le
 
 $$g(n)=2n-\sqrt{6n}+o(\sqrt n).$$
 
-**Status.** This is an AI-assisted proof proposal awaiting human review. The full asymptotic theorem is not formalized. The [earlier review](https://erdosproblemaday.com/submission/yydptb) concerns the $2n$ bound only.
+**Status.** This is an AI-assisted proof proposal awaiting human review. The [second preprint and complete Lean proof](../eventual/) now establish both this asymptotic and the eventual exact value. The replay in this directory preserves the original partial checks. The [earlier review](https://erdosproblemaday.com/submission/yydptb) concerns the $2n$ bound only.
 
 ## What the paper adds
 
@@ -32,7 +32,7 @@ Run `sh replay.sh` from this directory with Git, elan and Lake on PATH. The scri
 | `site_gain`, `fixed_cofactor` | §10 pointwise inequality and summation over an interval, under the stated weight and incidence hypotheses. |
 | `forest_site`, `cofactor_sum` | §11 gain per site and the sum over cofactors, given the respective finite bounds. |
 
-The formalization still needs the constructions, analytic estimates and limit argument connecting these statements. The reported declarations use only Lean’s standard axioms of propositional extensionality, classical choice and quotient soundness.
+The [full formalization](../eventual/proof/SharpFinal.lean) adds the constructions, analytic estimates and limit argument connecting these statements. The reported declarations use only Lean’s standard axioms of propositional extensionality, classical choice and quotient soundness.
 
 ## Arithmetic and examples
 

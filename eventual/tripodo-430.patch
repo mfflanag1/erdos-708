@@ -1,0 +1,137 @@
+--- a/SharpBlocks/ColoredEnvelope.lean
++++ b/SharpBlocks/ColoredEnvelope.lean
+@@ -74,6 +74,7 @@
+     have hc := Finset.card_le_card hsub
+     rw [Sym2.card_toFinset_of_not_isDiag _ (by simpa using hab)] at hc
+     have hm := Finset.single_le_sum (f := fun j => localCredit (E j)) (fun _ _ => Nat.zero_le _) hi
++    dsimp only at hm
+     have hpos : 0 < localCredit (E i) := by unfold localCredit; omega
+     unfold credit
+     omega
+@@ -187,6 +188,7 @@
+     obtain ⟨i,hi⟩ := hnA
+     have hp := (hg i hi).1
+     have hh := Finset.single_le_sum (f := fun j => cost j-1) (fun _ _ => Nat.zero_le _) hi
++    dsimp only at hh
+     omega
+   exact (hTot ▸ h₀).trans (H_mono hlarge (by omega))
+ 
+@@ -241,12 +243,14 @@
+   · unfold edgeTotal
+     rw [show E' = Function.update E i ((E i).erase e) by rfl, sum_update_color C E i hi]
+     have hs := Finset.sum_erase_add C (fun j => (E j).card) hi
++    dsimp only at hs
+     omega
+   · unfold credit
+     rw [show (∑ j ∈ C, localCredit (E' j)) =
+         (∑ j ∈ C.erase i, localCredit (E j)) + localCredit ((E i).erase e) from
+         sum_update_color C E i hi _ localCredit]
+     have hs := Finset.sum_erase_add C (fun j => localCredit (E j)) hi
++    dsimp only at hs
+     have h' := Finset.card_le_card (heavy_mono (L := L) hm)
+     omega
+ 
+--- a/SharpBlocks/ColoredFormula.lean
++++ b/SharpBlocks/ColoredFormula.lean
+@@ -38,7 +38,7 @@
+   intro i _
+   by_cases hi : v ∈ support (E i)
+   · have h := localDegree_pos hi
+-    simp only [ite_eq_left hi]
++    simp only [if_pos hi]
+     omega
+   · rw [localDegree_zero_of_not_support hi]
+     simp [hi]
+@@ -83,7 +83,7 @@
+     have hpos : 0 < (support E).card :=
+       Finset.card_pos.mpr ⟨a,mem_support.mpr ⟨_,he,Sym2.mem_mk_left _ _⟩⟩
+     unfold localCredit
+-    simp only [ite_eq_left h]
++    simp only [if_pos h]
+     omega
+   · have h' : E = ∅ := Finset.not_nonempty_iff_eq_empty.mp h
+     rw [h']
+--- a/SharpBlocks/ColoredGraphSteps.lean
++++ b/SharpBlocks/ColoredGraphSteps.lean
+@@ -192,9 +192,9 @@
+   have hw : C.card + (if Sym2.diag v ∈ E then 1 else 0) = 1 := hleaf
+   have hd : Sym2.diag v ∉ E := by
+     intro hd
+-    simp only [ite_eq_left hd] at hw
++    simp only [if_pos hd] at hw
+     omega
+-  simp only [ite_eq_right hd,add_zero] at hw
++  simp only [if_neg hd,add_zero] at hw
+   have hf : {e} = C := Finset.eq_of_subset_of_card_le
+     (Finset.singleton_subset_iff.mpr hc) (by rw [hw]; simp)
+   have hvLost : v ∉ support (E.erase e) := by
+@@ -209,9 +209,12 @@
+   have htwo : 2 ≤ (support E).card := by
+     have hn : ¬e.IsDiag := by
+       intro hh
+-      have h' := Sym2.diag_diagElem hh
++      have hx : e ∈ Set.range (Sym2.diag : V → Sym2 V) := by
++        rw [Sym2.range_diag]
++        exact hh
++      obtain ⟨u,h'⟩ := hx
+       rw [← h'] at hv he
+-      have hve : v = e.diagElem hh := by simpa [Sym2.diag] using hv
++      have hve : v = u := by simpa [Sym2.diag] using hv
+       exact hd (by simpa [hve] using he)
+     have hs : e.toFinset ⊆ support E := by
+       intro w hw
+--- a/SharpBlocks/Envelope.lean
++++ b/SharpBlocks/Envelope.lean
+@@ -26,7 +26,7 @@
+   have ht : c*c+3*c+2 = (c+1)*(c+1+1) := by ring
+   have hu : c*c+c = c*(c+1) := by ring
+   have hF : F c + 2 ≤ F (c+1) := by unfold F; omega
+-  simp only [H, ite_eq_right (by omega : c ≠ 3), ite_eq_right (by omega : c+1 ≠ 3)]
++  simp only [H, if_neg (by omega : c ≠ 3), if_neg (by omega : c+1 ≠ 3)]
+   omega
+ 
+ theorem H_step {c : ℕ} (hc : 2 ≤ c) : H c + 1 ≤ H (c + 1) := by
+@@ -123,7 +123,7 @@
+       have hb3 : b ≠ 3 := by omega
+       have hc3 : c ≠ 3 := by dsimp [c]; omega
+       change H a + H b ≤ H c
+-      simp only [H, ite_eq_right ha3, ite_eq_right hb3, ite_eq_right hc3]
++      simp only [H, if_neg ha3, if_neg hb3, if_neg hc3]
+       rcases le_total (F a) (2*a-4) with h | h <;>
+         rcases le_total (F b) (2*b-4) with k | k
+       · rw [max_eq_right h, max_eq_right k]; exact hh.trans (le_max_right _ _)
+@@ -235,7 +235,7 @@
+     (h : n ≤ H (saving+1)) : 2*n-saving ≤ U n := by
+   have h' := credit_min (n := n) (c := saving+1) (by omega) h
+   unfold U
+-  rw [ite_eq_right (by omega : n ≠ 1)]
++  rw [if_neg (by omega : n ≠ 1)]
+   omega
+ 
+ theorem U_ge {n : ℕ} (hn : 1 ≤ n) : n ≤ U n := by
+@@ -243,7 +243,7 @@
+   · subst n; simp [U]
+   · have hH := H_ge (c := n+1) (by omega)
+     have hc := credit_min (n := n) (c := n+1) (by omega) (by omega : n ≤ H (n+1))
+-    simp only [U, ite_eq_right h]
++    simp only [U, if_neg h]
+     omega
+ 
+ theorem U_step {n : ℕ} (hn : 1 ≤ n) : U n + 1 ≤ U (n+1) := by
+@@ -256,7 +256,7 @@
+       (by omega : n+1 ≤ H (credit n+1))
+     have hc' := credit_min (n := n) (c := n+1) (by omega)
+       (by have := H_ge (c := n+1) (by omega); omega : n ≤ H (n+1))
+-    simp only [U, ite_eq_right h, ite_eq_right (by omega : n+1 ≠ 1)]
++    simp only [U, if_neg h, if_neg (by omega : n+1 ≠ 1)]
+     omega
+ 
+ theorem credit_eq_of_window {n c : ℕ} (hc : 3 ≤ c)
+@@ -301,6 +301,7 @@
+       have hjc := hc j (Finset.mem_insert_of_mem hj)
+       have hjl := Finset.single_le_sum (f := fun j => cost j-1)
+         (fun _ _ => Nat.zero_le _) hj
++      dsimp only at hjl
+       have hm := H_super (a := cost i) (b := 1 + ∑ j ∈ s, (cost j-1)) hci (by omega)
+       have hh : cost i + (1 + ∑ j ∈ s, (cost j-1)) - 1 =
+           1 + (cost i - 1 + ∑ j ∈ s, (cost j-1)) := by omega
